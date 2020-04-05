@@ -1,0 +1,133 @@
+## Initializing RecogitoJS
+
+Initialize a RecogitoJS instance on a page element with 
+
+```javascript
+var r = Recogito.init(config);
+```
+
+The configuration must be an object with the following properties:
+
+| Property    | Value                                                                         | Default |
+|-------------|-------------------------------------------------------------------------------|---------|
+| `content`   | __REQUIRED__ the DOM element to make annotate-able or, alternatively, the ID of the element | -       |
+| `readOnly`  | Set to `true` to display annotations read-only                                | `false` |
+| `formatter` | For adding custom CSS classes to anntotations (see [Formatters](#formatters)) | -       |
+| `mode`      | Set this to `pre` if the `content` is preformatted text (`<pre>` tag or `white-space: pre` CSS style). In `pre` mode, `TextPositionSelectors` stored in the annotations will precisely match the text formatting in the markup, whereas positions in `html` mode will correspond more closely to the character offsets rendered in the browser. | `html`  |
+
+<br/><br/>
+
+## Instance Methods
+
+### `addAnnotation(annotation)`
+
+Adds an annotation programmatically. The annotation format is that of the 
+[W3C WebAnnotation model](https://www.w3.org/TR/annotation-model/). RecogitoJS 
+requires a `TextPositionSelector` in the annotation, and will display 
+each `TextualBody` as a field the popup.
+
+| Argument     | Value                                         |
+|--------------|-----------------------------------------------|
+| `annotation` | the annotation object in WebAnnotation format |
+
+<br/>
+
+### `removeAnnotation(annotation)`
+
+Removes an annotation programmatically. 
+
+| Argument     | Value                                         |
+|--------------|-----------------------------------------------|
+| `annotation` | the annotation object in WebAnnotation format |
+
+<br/>
+
+### `loadAnnotations(url)`
+
+Loads annotations from a JSON-LD source. The method returns a promise, in 
+case you want to do something after the annotations have loaded.
+
+```javascript
+r.loadAnnotations(url).then(function(annotations) {
+  // Do something
+});
+```
+
+| Argument  | Value                                    |
+|-----------|------------------------------------------|
+| `url`     | the URL to HTTP GET the annotations from |
+
+<br/>
+
+### `getAnnotations()`
+
+Returns all annotations, according to the current rendered state. 
+
+<br/>
+
+### `on(event, callback)` 
+
+Subscribe to an event. (See [Events](#events) for the list.)
+
+| Argument   | Value                                          |
+|------------|------------------------------------------------|
+| `event`    | the name of the event                          |
+| `callback` | the function to call when the event is emitted |
+
+<br/>
+
+### `off(event[, callback])`
+
+Unsubscribe from an event. If no callback is provided,
+all event handlers for this event will be unsubscribed.
+
+| Argument   | Value                                       |
+|------------|---------------------------------------------|
+| `event`    | the name of the event                       |
+| `callback` | the function used when binding to the event |
+
+<br/><br/>
+
+## Events
+
+### `createAnnotation(annotation)` 
+
+Fired when a new annotation is created from a user selection.
+
+| Argument     | Value                                      |
+|--------------|--------------------------------------------|
+| `annotation` | the annotation in W3C WebAnnotation format |
+
+<br/>
+
+### `updateAnnotation(annotation, previous)`
+
+Fired when an existing annotation was updated.
+
+| Argument     | Value                                  |
+|--------------|----------------------------------------|
+| `annotation` | the updated annotation                 |
+| `previous`   | the annotation state before the update |
+
+<br/><br/>
+
+## Formatters
+
+Per default, RecogitoJS renders annotation highlights as SPAN elements with 
+an `annotation` CSS class. 
+
+```html
+Tell me of <span class="annotation">that ingenious hero</span> who travelled...
+``` 
+
+By adding a formatter, you can customize the CSS classes that will be attached to the
+annotation highlights, and use these classes to create your own style rules. The 
+formatter is simply a function which gets the annotation as an argument, and must
+return a string.
+
+```javascript
+// E.g. to give a different background color to annotations with multiple bodies
+var formatter = function(annotation) {
+  return (annotation.bodies.length > 1) ? "has-multiple-bodies" : "";
+}
+```
