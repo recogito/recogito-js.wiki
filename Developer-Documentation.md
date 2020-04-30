@@ -90,13 +90,26 @@ all event handlers for this event will be unsubscribed.
 
 ## Events
 
-### `createAnnotation(annotation)` 
+### `createAnnotation(annotation, overrideId)` 
 
-Fired when a new annotation is created from a user selection.
+Fired when a new annotation is created from a user selection. When an annotation is created,
+RecogitoJS automatically assigns it a globally unique ID. It is possible to, optionally, override
+this ID with your own (e.g. server-generated) ID via the `overrideId` callback function.
+
+```javascript 
+r.on('createAnnotation', async (annotation, overrideId) => {
+  // POST to the server and receive a new ID
+  const newId = await server.createAnnotation(annotation);
+
+  // Inject that ID into RecogitoJS
+  overrideId(newId);
+});
+```
 
 | Argument     | Value                                      |
 |--------------|--------------------------------------------|
 | `annotation` | the annotation in W3C WebAnnotation format |
+| `overrideId` | a callback function for assigning a custom annotation ID |
 
 <br/>
 
