@@ -93,7 +93,7 @@ all event handlers for this event will be unsubscribed.
 ### `createAnnotation(annotation, overrideId)` 
 
 Fired when a new annotation is created from a user selection. When an annotation is created,
-RecogitoJS automatically assigns it a globally unique ID. It is possible to, optionally, override
+RecogitoJS automatically assigns it a globally unique ID. It is possible to override
 this ID with your own (e.g. server-generated) ID via the `overrideId` callback function.
 
 ```javascript 
@@ -107,11 +107,15 @@ r.on('createAnnotation', async (annotation, overrideId) => {
 ```
 
 __Warning:__ keep in mind that users may have continued annotating if the async operation 
-takes a long time. This creates a potential concurrency issue, because RecogitoJS uses IDs 
-to record the dependencies between annotations and relationships. Internally, RecogitoJS takes 
-care of keeping IDs in sync after `overrideId` is called. But you may need to take extra precautions 
-to protect against race conditions on the server. __Be sure you understand the possible consequences
-of opting out of auto-generated IDs when using relationship annotation.__
+takes a long time. This creates a potential concurrency situation when the user:
+
+- creates a new annotation
+- and then draws a relationship __just before__ the ID is updated
+
+RecogitoJS takes care of keeping the IDs in sync __internally__ between annotation and relation, 
+after `overrideId` was called. But you may need to take extra precautions to avoid IDs getting out 
+of sync on the server. __Be sure you understand the possible consequences of opting out of 
+auto-generated IDs when using relationship annotation.__
 
 
 | Argument     | Value                                      |
