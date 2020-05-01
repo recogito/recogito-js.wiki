@@ -107,10 +107,12 @@ r.on('createAnnotation', async (annotation, overrideId) => {
 ```
 
 __Warning:__ keep in mind that the user may have continued annotating, if the async operation 
-takes a long time. RecogitoJS takes care of updating dependencies between annotations and 
-relations that may have been created in the meantime. Therefore, this is no problem in principle.
-However, in order to prevent data inconsistencies, the editor popups will close when `overrideId`
-is called.
+takes a long time. This creates a potential concurrency risk when relationships were drawn in the
+meantime. RecogitoJS uses IDs to record the dependencies between annotations and relationships 
+created in Relationship drawing mode. Internally, RecogitoJS takes care of keeping IDs in sync after 
+`overrideId` is called. But make sure you understand the potential syncing risks between server and
+client when opting to 
+
 
 | Argument     | Value                                      |
 |--------------|--------------------------------------------|
