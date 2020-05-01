@@ -106,11 +106,12 @@ r.on('createAnnotation', async (annotation, overrideId) => {
 });
 ```
 
-__Warning:__ keep in mind that users may have continued annotating, in case the async operation 
-takes a long time. This creates a potential concurrency risk when relationships were drawn in the
-meantime, because RecogitoJS uses IDs to record the dependencies between annotations and relationships. 
-Internally, RecogitoJS takes care of keeping IDs in sync after `overrideId` is called. But be sure you 
-understand the possible synchronization issues when opting out of
+__Warning:__ keep in mind that users may have continued annotating if the async operation 
+takes a long time. This creates a potential concurrency issue, because RecogitoJS uses IDs 
+to record the dependencies between annotations and relationships. Internally, RecogitoJS takes 
+care of keeping IDs in sync after `overrideId` is called. But you may need to take extra precautions 
+to protect against race conditions on the server. __Be sure you understand the possible consequences
+of opting out of auto-generated IDs when using relationship annotation.__
 
 
 | Argument     | Value                                      |
