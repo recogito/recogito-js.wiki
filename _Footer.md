@@ -1,0 +1,1 @@
+__[Back to RecogitoJS Wiki Home](https://github.com/recogito/recogito-js/wiki)__
