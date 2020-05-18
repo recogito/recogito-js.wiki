@@ -13,7 +13,7 @@ The configuration must be an object with the following properties:
 | `content`   | __REQUIRED__ the DOM element to make annotate-able or, alternatively, the ID of the element | -       |
 | `readOnly`  | Set to `true` to display annotations read-only                                | `false` |
 | `formatter` | For adding custom CSS classes to anntotations (see [Formatters](#formatters)) | -       |
-| `locale`    | Set the language code for UI localization. Use `auto` to select the language based on the browser setting. [See here](https://github.com/recogito/annotorious/wiki/Internationalization#available-translations-so-far) for a list of currently supported languages | -     |
+| `locale`    | Set the two-character language code for UI localization. Alternatively, use `auto` to select the language based on the browser setting. [See here](https://github.com/recogito/annotorious/wiki/Internationalization#available-translations-so-far) for a list of currently supported languages. | -     |
 | `mode`      | Set this to `pre` if the `content` is preformatted text (`<pre>` tag or `white-space: pre` CSS style). In `pre` mode, `TextPositionSelectors` stored in the annotations will precisely match the text formatting in the markup, whereas positions in `html` mode will correspond more closely to the character offsets rendered in the browser. | `html`  |
 
 <br/><br/>
