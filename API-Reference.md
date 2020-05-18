@@ -66,6 +66,27 @@ are created or updated. `arg` is an object with the following properties:
 | `id`          | __REQUIRED__ the user ID, which should be an IRI  |
 | `displayName` | __REQUIRED__ the user name, for display in the UI |
 
+The data will go into annotation bodies via the `creator` field:
+
+```javascript
+{ 
+  type: "Annotation",
+  
+  // ...  
+
+  body:[{
+    type: "TextualBody",
+    value:"My comment",
+    purpose: "commenting",
+    created: "2020-05-18T09:39:47.582Z",
+    creator: {
+      id: "http://recogito.example.com/rainer",
+      name: "rainer"
+    }
+  }]
+}
+```
+
 
 ### clearAuthInfo()
 
