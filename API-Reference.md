@@ -16,11 +16,9 @@ The configuration must be an object with the following properties:
 | `locale`    | Set the two-character language code for UI localization. Alternatively, use `auto` to select the language based on the browser setting. [See here](https://github.com/recogito/annotorious/wiki/Internationalization#available-translations-so-far) for a list of currently supported languages. | -     |
 | `mode`      | Set this to `pre` if the `content` is preformatted text (`<pre>` tag or `white-space: pre` CSS style). In `pre` mode, `TextPositionSelectors` stored in the annotations will precisely match the text formatting in the markup, whereas positions in `html` mode will correspond more closely to the character offsets rendered in the browser. | `html`  |
 
-<br/><br/>
-
 ## Instance Methods
 
-### `addAnnotation(annotation)`
+### addAnnotation(annotation)
 
 Adds an annotation programmatically. The annotation format is that of the 
 [W3C WebAnnotation model](https://www.w3.org/TR/annotation-model/). RecogitoJS 
@@ -31,9 +29,7 @@ each `TextualBody` as a field the popup.
 |--------------|-----------------------------------------------|
 | `annotation` | the annotation object in WebAnnotation format |
 
-<br/>
-
-### `removeAnnotation(annotation)`
+### removeAnnotation(annotation)
 
 Removes an annotation programmatically. 
 
@@ -41,9 +37,7 @@ Removes an annotation programmatically.
 |--------------|-----------------------------------------------|
 | `annotation` | the annotation object in WebAnnotation format |
 
-<br/>
-
-### `loadAnnotations(url)`
+### loadAnnotations(url)
 
 Loads annotations from a JSON-LD source. The method returns a promise, in 
 case you want to do something after the annotations have loaded.
@@ -58,15 +52,17 @@ r.loadAnnotations(url).then(function(annotations) {
 |-----------|------------------------------------------|
 | `url`     | the URL to HTTP GET the annotations from |
 
-<br/>
-
-### `getAnnotations()`
+### getAnnotations()
 
 Returns all annotations, according to the current rendered state. 
 
-<br/>
+### setAuthInfo()
 
-### `on(event, callback)` 
+### clearAuthInfo
+
+Clears the user auth information
+
+### on(event, callback)
 
 Subscribe to an event. (See [Events](#events) for the list.)
 
@@ -75,9 +71,7 @@ Subscribe to an event. (See [Events](#events) for the list.)
 | `event`    | the name of the event                          |
 | `callback` | the function to call when the event is emitted |
 
-<br/>
-
-### `off(event[, callback])`
+### off(event[, callback])
 
 Unsubscribe from an event. If no callback is provided,
 all event handlers for this event will be unsubscribed.
@@ -87,11 +81,9 @@ all event handlers for this event will be unsubscribed.
 | `event`    | the name of the event                       |
 | `callback` | the function used when binding to the event |
 
-<br/><br/>
-
 ## Events
 
-### `createAnnotation(annotation, overrideId)` 
+### createAnnotation(annotation, overrideId)
 
 Fired when a new annotation is created from a user selection. When an annotation is created,
 RecogitoJS automatically assigns it a globally unique ID. It is possible to override
@@ -124,9 +116,7 @@ auto-generated IDs when using relationship annotation.__
 | `annotation` | the annotation in W3C WebAnnotation format |
 | `overrideId` | a callback function for assigning a custom annotation ID |
 
-<br/>
-
-### `updateAnnotation(annotation, previous)`
+### updateAnnotation(annotation, previous)
 
 Fired when an existing annotation was updated.
 
@@ -134,8 +124,6 @@ Fired when an existing annotation was updated.
 |--------------|----------------------------------------|
 | `annotation` | the updated annotation                 |
 | `previous`   | the annotation state before the update |
-
-<br/><br/>
 
 ## Formatters
 
