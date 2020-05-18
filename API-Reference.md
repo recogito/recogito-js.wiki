@@ -93,6 +93,15 @@ The data will go into annotation bodies via the `creator` field:
 Clears the user auth information. RecogitoJS will no longer insert creator data when creating or
 updating annotations.
 
+### setServerTime(timestamp)
+
+Set a "server time" timestamp. This method helps to synchronize the creation timestamps generated 
+locally by RecogitoJS with the server environment, avoiding problems when the clock isn't properly set
+in the user's browser.
+
+After setting server time, the creation timestamps will be adjusted by the difference between server
+time and local clock.
+
 ### on(event, callback)
 
 Subscribe to an event. (See [Events](#events) for the list.)
