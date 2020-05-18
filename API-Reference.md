@@ -56,11 +56,21 @@ r.loadAnnotations(url).then(function(annotations) {
 
 Returns all annotations, according to the current rendered state. 
 
-### setAuthInfo()
+### setAuthInfo(arg)
 
-### clearAuthInfo
+Specifies user authentication information. RecogitoJS will make use of this information when annotations
+are created or updated. `arg` is an object with the following properties:
 
-Clears the user auth information
+| Property      | Value                                             |
+|---------------|---------------------------------------------------|
+| `id`          | __REQUIRED__ the user ID, which should be an IRI  |
+| `displayName` | __REQUIRED__ the user name, for display in the UI |
+
+
+### clearAuthInfo()
+
+Clears the user auth information. RecogitoJS will no longer insert creator data when creating or
+updating annotations.
 
 ### on(event, callback)
 
