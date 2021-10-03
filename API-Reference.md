@@ -132,6 +132,14 @@ The data will go into annotation bodies via the `creator` field:
 }
 ```
 
+## setMode(mode)
+
+Changes the annotation mode to either `ANNOTATION` or `RELATIONS`.
+
+| Argument | Value                                      |
+|----------|--------------------------------------------|
+| `mode`   | string, either `ANNOTATION` or `RELATIONS` |
+
 ### setServerTime(timestamp)
 
 Set a "server time" timestamp. This method helps to synchronize the creation timestamps generated 
