@@ -89,6 +89,18 @@ Removes an annotation programmatically.
 |--------------|-----------------------------------------------|
 | `annotation` | the annotation object in WebAnnotation format |
 
+### setAnnotations(annotations)
+
+Renders the list of annotations, removing any previously existing annotations.
+The annotations format is that of the 
+[W3C WebAnnotation model](https://www.w3.org/TR/annotation-model/). RecogitoJS 
+requires a `TextPositionSelector` in the annotation, and will display 
+each `TextualBody` as a field the popup.
+
+| Argument      | Value                                        |
+|---------------|----------------------------------------------|
+| `annotations` | array of annotations in WebAnnotation format |
+
 ### setAuthInfo(arg)
 
 Specifies user authentication information. RecogitoJS will make use of this information when annotations
