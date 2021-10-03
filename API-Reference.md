@@ -184,6 +184,34 @@ auto-generated IDs when using relationship annotation.__
 | `annotation` | the annotation in W3C WebAnnotation format |
 | `overrideId` | a callback function for assigning a custom annotation ID |
 
+### deleteAnnotation
+
+Fired when an existing annotation was deleted.
+
+```js
+r.on('deleteAnnotation', function(annotation) {
+  // 
+});
+```
+
+| Argument     | Type   | Value                  |
+| ------------ | ------ | ---------------------- |
+| `annotation` | Object | the deleted annotation |
+
+### selectAnnotation
+
+Fired when the user selects an annotation.
+
+```js
+r.on('selectAnnotation', function(annotation) {
+  // 
+});
+```
+
+| Argument     | Type   | Value                                      |
+| ------------ | ------ | ------------------------------------------ |
+| `annotation` | Object | the annotation in W3C WebAnnotation format |
+
 ### updateAnnotation(annotation, previous)
 
 Fired when an existing annotation was updated.
