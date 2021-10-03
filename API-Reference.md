@@ -29,13 +29,23 @@ each `TextualBody` as a field the popup.
 |--------------|-----------------------------------------------|
 | `annotation` | the annotation object in WebAnnotation format |
 
-### removeAnnotation(annotation)
+### clearAnnotations()
 
-Removes an annotation programmatically. 
+Removes all text and relationship annotations.
 
-| Argument     | Value                                         |
-|--------------|-----------------------------------------------|
-| `annotation` | the annotation object in WebAnnotation format |
+### clearAuthInfo()
+
+Clears the user auth information (see [below](#clearauthinfo)). RecogitoJS will no longer insert creator data when creating or
+updating annotations.
+
+### destroy()
+
+Destroys the RecogitoJS instance, removing all text and relationship annotations and restoring DOM
+state from before initialization.
+
+### getAnnotations()
+
+Returns all annotations, according to the current rendered state. 
 
 ### loadAnnotations(url)
 
@@ -52,9 +62,32 @@ r.loadAnnotations(url).then(function(annotations) {
 |-----------|------------------------------------------|
 | `url`     | the URL to HTTP GET the annotations from |
 
-### getAnnotations()
+### off(event[, callback])
 
-Returns all annotations, according to the current rendered state. 
+Unsubscribe from an event. If no callback is provided,
+all event handlers for this event will be unsubscribed.
+
+| Argument   | Value                                       |
+|------------|---------------------------------------------|
+| `event`    | the name of the event                       |
+| `callback` | the function used when binding to the event |
+
+### on(event, callback)
+
+Subscribe to an event. (See [Events](#events) for the list.)
+
+| Argument   | Value                                          |
+|------------|------------------------------------------------|
+| `event`    | the name of the event                          |
+| `callback` | the function to call when the event is emitted |
+
+### removeAnnotation(annotation)
+
+Removes an annotation programmatically. 
+
+| Argument     | Value                                         |
+|--------------|-----------------------------------------------|
+| `annotation` | the annotation object in WebAnnotation format |
 
 ### setAuthInfo(arg)
 
@@ -87,12 +120,6 @@ The data will go into annotation bodies via the `creator` field:
 }
 ```
 
-
-### clearAuthInfo()
-
-Clears the user auth information. RecogitoJS will no longer insert creator data when creating or
-updating annotations.
-
 ### setServerTime(timestamp)
 
 Set a "server time" timestamp. This method helps to synchronize the creation timestamps generated 
@@ -101,25 +128,6 @@ in the user's browser.
 
 After setting server time, the creation timestamps will be adjusted by the difference between server
 time and local clock.
-
-### on(event, callback)
-
-Subscribe to an event. (See [Events](#events) for the list.)
-
-| Argument   | Value                                          |
-|------------|------------------------------------------------|
-| `event`    | the name of the event                          |
-| `callback` | the function to call when the event is emitted |
-
-### off(event[, callback])
-
-Unsubscribe from an event. If no callback is provided,
-all event handlers for this event will be unsubscribed.
-
-| Argument   | Value                                       |
-|------------|---------------------------------------------|
-| `event`    | the name of the event                       |
-| `callback` | the function used when binding to the event |
 
 ## Events
 
