@@ -204,7 +204,7 @@ r.on('deleteAnnotation', function(annotation) {
 Fired when the user selects an annotation.
 
 ```js
-r.on('selectAnnotation', function(annotation) {
+r.on('selectAnnotation', function(annotation, element) {
   // 
 });
 ```
@@ -212,6 +212,7 @@ r.on('selectAnnotation', function(annotation) {
 | Argument     | Type   | Value                                      |
 | ------------ | ------ | ------------------------------------------ |
 | `annotation` | Object | the annotation in W3C WebAnnotation format |
+| `element`    | Element | the annotation SPAN element |
 
 ### updateAnnotation(annotation, previous)
 
