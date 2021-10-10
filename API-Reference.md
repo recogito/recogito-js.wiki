@@ -11,6 +11,7 @@ The configuration must be an object with the following properties:
 | Property    | Value                                                                         | Default |
 |-------------|-------------------------------------------------------------------------------|---------|
 | `content`   | __REQUIRED__ the DOM element to make annotate-able or, alternatively, the ID of the element | -       |
+| `editorAutoPosition` | Set to `true` if the editor should automatically re-position to remain in view, detaching from the annotation if necessary | `false` |
 | `readOnly`  | Set to `true` to display annotations read-only                                | `false` |
 | `formatter` | For adding custom CSS classes to anntotations (see [Formatters](#formatters)) | -       |
 | `locale`    | Set the two-character language code for UI localization. Alternatively, use `auto` to select the language based on the browser setting. [See here](https://github.com/recogito/annotorious/wiki/Internationalization#available-translations-so-far) for a list of currently supported languages. | -     |
