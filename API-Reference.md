@@ -10,6 +10,7 @@ The configuration must be an object with the following properties:
 
 | Property    | Value                                                                         | Default |
 |-------------|-------------------------------------------------------------------------------|---------|
+| allowEmpty  | Annotations created without bodies are normally discarded. Set to true to allow empty annotations | false |
 | `content`   | __REQUIRED__ the DOM element to make annotate-able or, alternatively, the ID of the element | -       |
 | `editorAutoPosition` | Set to `true` if the editor should automatically re-position to remain in view, detaching from the annotation if necessary | `false` |
 | `readOnly`  | Set to `true` to display annotations read-only                                | `false` |
